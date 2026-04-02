@@ -1,0 +1,2 @@
+CRP_RICE_2026,Rice,Kharif,High
+CRP_WHEAT_2025,Wheat,Rabi,Medium

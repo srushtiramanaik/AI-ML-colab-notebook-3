@@ -1,0 +1,33 @@
+
+import numpy as np
+#Rainfall data(mm) over 12 months
+rainfall=np.array([45,52,68,120,180,220,195,160,110,75,58,40])
+#Corresponding crop yield(tons/hectare)
+yields=np.array([2.1,2.3,2.8,4.2,5.8,6.5,5.9,5.2,3.8,2.9,2.4,2.0])
+print('===RAINFALL STATISTICS===')
+print(f'Mean:{np.mean(rainfall):.2f}mm')
+print(f'Median:{np.median(rainfall):.2f}mm')
+print(f'Std Dev:{np.std(rainfall):.2f}mm')
+print(f'Variance:{np.var(rainfall):.2f}')
+print(f'Min:{np.min(rainfall)}mm(Month{np.argmin(rainfall)+1})')
+print(f'Max:{np.max(rainfall)}mm(Month{np.argmax(rainfall)+1})')
+print(f'Range:{np.ptp(rainfall)}mm')
+print('\n===YIELD STATISTICS===')
+print(f'Mean:{np.mean(yields):.2f}tons/ha')
+print(f'Median:{np.median(yields):.2f}tons/ha')
+print(f'Std Dev:{np.std(yields):.2f}tons/ha')
+print('\n===PERCENTILES===')
+percentiles=[25,50,75,90]
+rainfall_percentiles=np.percentile(rainfall,percentiles)
+for p,val in zip(percentiles,rainfall_percentiles):
+  print(f'{p}th percentile rainfall:{val:.2f}mm')
+print('\n===CORRELATION ANALYSIS===')
+correlation_matrix=np.corrcoef(rainfall,yields)
+correlation=correlation_matrix[0,1]
+print(f'Rainfall-Yield Correlation:{correlation:.6f}')
+print('Interpretation:Strong positive correlation' if correlation>0.7 else 'Moderate correaltion' if correlation>0.4 else 'Weak correlation')
+print('\n===CUMULATIVE RAINFALL===')
+cumulative=np.cumsum(rainfall)
+print('Month\tRainfall\tCumulative ')
+for month,(rain,cum) in enumerate(concatenate(rainfall,cumulative),1):
+  print(f'{month}\t{rain}\t\t{cum}')
